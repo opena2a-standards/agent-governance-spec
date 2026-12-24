@@ -910,6 +910,19 @@ Versions follow the OpenA2A spec-family ladder `MAJOR.MINOR.PATCH-{draft|rcN|fin
   definition from the table and check that it names section 2.3, controls
   and an overall score, and that the scores it gives are the ones section
   7 sets for Standard and Hardened. (#132)
+- `templates/multi-agent.md` said in its header block and in its Control
+  Coverage Summary that it covers "all 30 OASB-2 controls", while 72
+  controls apply to the MULTI-AGENT tier and the summary table names 30 of
+  them. Both sentences now say that the template names 30 of the 72
+  controls that apply to the tier. Tests in `scripts/test_templates.py` read
+  every `templates/*.md` and check that each ID in a summary table is a
+  control of `controls.json`, applies to the template's tier in the
+  `specification.md` section 3.5 matrix and is in the table once, that each
+  number of controls a template gives is the number of IDs in its table,
+  that "N of the M controls" gives as M the number that apply to the tier,
+  and that "all" is said of the controls only when the table names every
+  control that applies to the tier. The template's text for the other 42
+  controls is not written yet.
 
 ## [1.0.0-draft] - 2026-03-03 (evolving draft through 2026-06-05)
 
